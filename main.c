@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdio.h>
 
 #include "hardware/clocks.h"
@@ -20,6 +21,7 @@
 static int range_degrees = RANGE_DEFAULT_DEGREES;
 static int current_pulse_us = SERVO_CENTER_US;
 static int direction = 1;
+static bool sweep_stopped = false;
 
 static int range_to_pulse_offset(int degrees) {
     return (degrees * (SERVO_MAX_US - SERVO_MIN_US)) / 180;
@@ -33,6 +35,7 @@ static void print_help(void) {
     printf("Commands:\n");
     printf("  +  Increase sweep range by %d deg\n", RANGE_STEP_DEGREES);
     printf("  -  Decrease sweep range by %d deg\n", RANGE_STEP_DEGREES);
+    printf("  s  Stop sweeping and hold the current position\n");
     printf("  ?  Print all command syntax\n");
     printf("  h  Print all command syntax\n");
 }
@@ -54,6 +57,9 @@ static void handle_command(int command) {
             }
         }
         printf("Sweep range: +/- %d deg\n", range_degrees);
+    } else if (command == 's' || command == 'S') {
+        sweep_stopped = true;
+        printf("Sweep stopped; holding position at %d us\n", current_pulse_us);
     } else if (command == 'h' || command == 'H' || command == '?') {
         print_help();
     }
@@ -117,7 +123,9 @@ int main(void) {
         }
 
         if (absolute_time_diff_us(get_absolute_time(), next_step) <= 0) {
-            update_sweep();
+            if (!sweep_stopped) {
+                update_sweep();
+            }
             next_step = delayed_by_ms(next_step, SERVO_STEP_INTERVAL_MS);
         }
 

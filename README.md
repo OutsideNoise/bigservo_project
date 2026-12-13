@@ -32,13 +32,15 @@ cmake --build build
 Flash `build/servo_sweep.uf2` by copying it to the Pico while it is in BOOTSEL
 mode.
 
-## Range commands
+## USB serial commands
 
 Open the Pico's USB serial/CDC port and send one character:
 
 - `+` increases the sweep amplitude by 5 degrees, up to +/-60 degrees.
 - `-` decreases it by 5 degrees, down to 0 degrees.
-- `h` prints the command help.
+- `s` stops the sweep and holds the current position. Power-cycle the Pico to
+  start sweeping again.
+- `?` or `h` prints all command syntax.
 
 The range is changed immediately and is not saved across power cycles. The
 pulse range is clamped to 500–2500 us.
