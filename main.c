@@ -36,6 +36,7 @@ static void print_help(void) {
     printf("  +  Increase sweep range by %d deg\n", RANGE_STEP_DEGREES);
     printf("  -  Decrease sweep range by %d deg\n", RANGE_STEP_DEGREES);
     printf("  s  Stop sweeping and hold the current position\n");
+    printf("  r  Start or resume sweeping\n");
     printf("  ?  Print all command syntax\n");
     printf("  h  Print all command syntax\n");
 }
@@ -60,6 +61,9 @@ static void handle_command(int command) {
     } else if (command == 's' || command == 'S') {
         sweep_stopped = true;
         printf("Sweep stopped; holding position at %d us\n", current_pulse_us);
+    } else if (command == 'r' || command == 'R') {
+        sweep_stopped = false;
+        printf("Sweep started/resumed\n");
     } else if (command == 'h' || command == 'H' || command == '?') {
         print_help();
     }

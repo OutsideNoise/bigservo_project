@@ -38,8 +38,8 @@ Open the Pico's USB serial/CDC port and send one character:
 
 - `+` increases the sweep amplitude by 5 degrees, up to +/-60 degrees.
 - `-` decreases it by 5 degrees, down to 0 degrees.
-- `s` stops the sweep and holds the current position. Power-cycle the Pico to
-  start sweeping again.
+- `s` stops the sweep and holds the current position.
+- `r` starts or resumes the sweep.
 - `?` or `h` prints all command syntax.
 
 The range is changed immediately and is not saved across power cycles. The
