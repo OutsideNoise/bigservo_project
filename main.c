@@ -12,11 +12,11 @@
 #define SERVO_MAX_US 2500
 #define SERVO_PERIOD_US 20000
 #define SERVO_STEP_US 10
-#define SERVO_STEP_INTERVAL_MS 20
+#define SERVO_STEP_INTERVAL_US 26667
 
 #define RANGE_STEP_DEGREES 5
 #define RANGE_MAX_DEGREES 60
-#define RANGE_DEFAULT_DEGREES 30
+#define RANGE_DEFAULT_DEGREES 15
 
 static int range_degrees = RANGE_DEFAULT_DEGREES;
 static int current_pulse_us = SERVO_CENTER_US;
@@ -119,7 +119,7 @@ int main(void) {
            SERVO_GPIO, range_degrees);
     print_help();
 
-    absolute_time_t next_step = make_timeout_time_ms(SERVO_STEP_INTERVAL_MS);
+    absolute_time_t next_step = make_timeout_time_us(SERVO_STEP_INTERVAL_US);
     while (true) {
         int command = getchar_timeout_us(0);
         if (command != PICO_ERROR_TIMEOUT) {
@@ -130,7 +130,7 @@ int main(void) {
             if (!sweep_stopped) {
                 update_sweep();
             }
-            next_step = delayed_by_ms(next_step, SERVO_STEP_INTERVAL_MS);
+            next_step = delayed_by_us(next_step, SERVO_STEP_INTERVAL_US);
         }
 
         tight_loop_contents();

@@ -1,7 +1,8 @@
 # Pico servo sweep
 
 This Raspberry Pi Pico SDK example sweeps a standard positional servo left and
-right on GPIO 7. The sweep starts automatically when the Pico is powered.
+right on GPIO 7, starting at +/-15 degrees. The sweep starts automatically
+when the Pico is powered.
 
 ## Wiring
 
