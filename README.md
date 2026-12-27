@@ -9,6 +9,15 @@ when the Pico is powered.
 - Servo signal: Pico GPIO 7
 - Servo ground: external servo supply ground and Pico GND (common ground)
 - Servo power: a separate supply at the voltage specified for your exact servo
+- Encoder `CLK`: Pico GPIO 10
+- Encoder `DT`: Pico GPIO 11
+- Encoder `SW`: Pico GPIO 12
+- Encoder `GND`: Pico GND
+- Encoder `VCC`: Pico 3V3 (do not connect the encoder module to 5V)
+
+The encoder changes the sweep range by 5 degrees per detent: clockwise
+increases it and counterclockwise decreases it. Pressing the encoder toggles
+the servo control signal; it does not switch off the servo's external power.
 
 Do not power a high-torque 20 kg-cm servo from the Pico's 3V3 or VBUS pins. Use
 a supply sized for the servo's stall current. The AliExpress page describes
@@ -41,6 +50,7 @@ Open the Pico's USB serial/CDC port and send one character:
 - `-` decreases it by 5 degrees, down to 0 degrees.
 - `s` stops the sweep and holds the current position.
 - `r` starts or resumes the sweep.
+- `o` toggles the servo control signal.
 - `?` or `h` prints all command syntax.
 
 The range is changed immediately and is not saved across power cycles. The
