@@ -10,7 +10,7 @@ when the Pico is powered.
 - Servo ground: external servo supply ground and Pico GND (common ground)
 - Servo power: a separate supply at the voltage specified for your exact servo
 - Encoder `CLK`: Pico GPIO 14
-- Encoder `DT`: Pico GPIO 25
+- Encoder `DT`: Pico GPIO 26
 - Encoder `SW`: Pico GPIO 15
 - Encoder `GND`: Pico GND
 - Encoder `VCC`: Pico 3V3 (do not connect the encoder module to 5V)
